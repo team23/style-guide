@@ -1,9 +1,23 @@
+import team23Standard from '@team23/stylelint-config-team23-standard';
+
 export default {
+
+    /**
+     * `stylelint-config-standard-scss` must come last, so its SCSS adjustments
+     * (e.g. disabling CSS validity rules that can't parse SCSS) override `stylelint-config-standard`,
+     * which is extended by `@team23/stylelint-config-team23-standard`.
+     */
     extends: [
-        'stylelint-config-standard-scss',
         '@team23/stylelint-config-team23-standard',
+        'stylelint-config-standard-scss',
     ],
     rules: {
+
+        /**
+         * Re-apply the TEAM23 rules, which would otherwise be overridden by `stylelint-config-standard-scss`
+         * (e.g. `selector-class-pattern`, which has to allow BEM).
+         */
+        ...team23Standard.rules,
 
         /**
          * Disallow unknown annotations.
@@ -16,45 +30,10 @@ export default {
         ],
 
         /**
-         * Disallow unknown at-rules.
+         * Disallow duplicate selectors within a stylesheet.
+         * Disabled by `stylelint-config-recommended-scss`.
          */
-        'at-rule-no-unknown': null,
-        'declaration-property-value-no-unknown': null,
-
-        'media-query-no-invalid': null,
-
-        /**
-         * The following CSS validity rules are disabled by `stylelint-config-recommended-scss`,
-         * but get re-enabled because `@team23/stylelint-config-team23-standard` extends
-         * `stylelint-config-standard` after it. They can't parse SCSS reliably.
-         */
-
-        /**
-         * Disallow invalid `@charset` rules. Sass emits the charset itself.
-         */
-        'at-charset-rule-no-invalid': null,
-
-        /**
-         * Disallow invalid at-rule preludes. Since stylelint 18 this validates `@function` and `@mixin`
-         * against the native CSS syntax (`--dashed-ident`) and reports every SCSS function and mixin with arguments.
-         */
-        'at-rule-prelude-no-invalid': null,
-
-        /**
-         * Disallow invalid selectors. Does not understand all SCSS selector syntax (interpolation, placeholders).
-         */
-        'selector-no-invalid': null,
-
-        /**
-         * Disallow selectors that can never match.
-         */
-        'selector-no-unmatchable': null,
-
-        /**
-         * Disallow invalid values. Reports Sass variables inside CSS functions (e.g. `calc($a + 1px)`,
-         * `rgba($color, 0.5)`), custom functions and `!default`.
-         */
-        'value-no-invalid': null,
+        'no-duplicate-selectors': true,
 
         /**
          * This is a rule that checks for situations where users have done a
