@@ -24,6 +24,39 @@ export default {
         'media-query-no-invalid': null,
 
         /**
+         * The following CSS validity rules are disabled by `stylelint-config-recommended-scss`,
+         * but get re-enabled because `@team23/stylelint-config-team23-standard` extends
+         * `stylelint-config-standard` after it. They can't parse SCSS reliably.
+         */
+
+        /**
+         * Disallow invalid `@charset` rules. Sass emits the charset itself.
+         */
+        'at-charset-rule-no-invalid': null,
+
+        /**
+         * Disallow invalid at-rule preludes. Since stylelint 18 this validates `@function` and `@mixin`
+         * against the native CSS syntax (`--dashed-ident`) and reports every SCSS function and mixin with arguments.
+         */
+        'at-rule-prelude-no-invalid': null,
+
+        /**
+         * Disallow invalid selectors. Does not understand all SCSS selector syntax (interpolation, placeholders).
+         */
+        'selector-no-invalid': null,
+
+        /**
+         * Disallow selectors that can never match.
+         */
+        'selector-no-unmatchable': null,
+
+        /**
+         * Disallow invalid values. Reports Sass variables inside CSS functions (e.g. `calc($a + 1px)`,
+         * `rgba($color, 0.5)`), custom functions and `!default`.
+         */
+        'value-no-invalid': null,
+
+        /**
          * This is a rule that checks for situations where users have done a
          * loop using map-keys or map.keys and grabbed the value for that key inside of the loop.
          */

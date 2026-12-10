@@ -1,3 +1,21 @@
+# 8.0.0
+
+- Removed: `stylelint` less than `18.0.0` from peer dependencies. See `@team23/stylelint-config-team23-standard`
+  v8.0.0 changelog for the full list of changes this introduces.
+- Updated dep: `stylelint-config-standard-scss` from `17.0.0` to `18.0.0`. This introduces the following changes:
+    - Updated to `stylelint-config-standard@41.0.0` and `stylelint-config-recommended-scss@18.0.0`
+    - Updated to `stylelint-scss@7.5.0`
+    - Removed rule `declaration-block-single-line-max-declarations`
+    - Added rule `selector-no-deprecated`
+- Updated dep: `@team23/stylelint-config-team23-standard` to `v8.0.0`
+- Disabled rules `at-charset-rule-no-invalid`, `selector-no-invalid`, `selector-no-unmatchable` and `value-no-invalid`.
+  They are new in `stylelint-config-recommended@19` and disabled by `stylelint-config-recommended-scss`, but got
+  re-enabled through `@team23/stylelint-config-team23-standard`. `value-no-invalid` reports Sass variables inside
+  CSS functions (e.g. `calc($a + 1px)`, `rgba($color, 0.5)`) and `!default`.
+- Disabled rule `at-rule-prelude-no-invalid`. Since stylelint 18 it validates `@function` and `@mixin` against the
+  native CSS syntax and reports every SCSS function and every mixin with arguments.
+- Update `postcss` to `8.5.34`
+
 # 7.0.0
 
 - Removed: `stylelint` less than `17.0.0` from peer dependencies. See `@team23/stylelint-config-team23-standard`
