@@ -1,3 +1,8 @@
+# 8.0.1
+
+- Fixed: build with TypeScript 6 by adding the Node.js types to `tsconfig.json`. Since stylelint 18 they are no longer
+  included through stylelint's type definitions. `8.0.0` was not published because of this build error.
+
 # 8.0.0
 
 - Removed: `stylelint` less than `18.0.0` from peer dependencies. This introduces the following changes:
