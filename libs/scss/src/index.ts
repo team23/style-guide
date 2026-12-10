@@ -47,7 +47,7 @@ export default {
         'scss/at-function-pattern': '^[a-z]+([a-z0-9-]+[a-z0-9]+)?$',
 
         /**
-         * Require or disallow parentheses in argumentless @mixin calls.
+         * Require or disallow parentheses in argumentless `@mixin` calls.
          */
         'scss/at-mixin-argumentless-call-parentheses': null,
 
