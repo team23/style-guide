@@ -1,3 +1,21 @@
+# 8.0.0
+
+- Removed: `stylelint` less than `18.0.0` from peer dependencies. This introduces the following changes:
+    - Node.js less than `22.22.2`, `24.15.0` and `26.0.0` is no longer supported (EOL 20.x, 23.x and 25.x dropped)
+    - Removed rule `declaration-block-single-line-max-declarations` (was enabled by `stylelint-config-standard`)
+    - `declaration-property-value-no-unknown` now resolves `var()` values (including `@property` registered
+      syntax) and no longer reports unparseable values; those are reported by the new `value-no-invalid` rule
+    - `extends`/`plugins` must use full file paths (e.g. `./index.js` instead of `./`) and are no longer resolved
+      from the global `node_modules`
+    - CLI flags are parsed strictly: short aliases (e.g. `--rd`) and camelCase flags are rejected, `--fix lax` must be
+      written as `--fix=lax`, `--cache=false` as `--no-cache`
+    - `globbyOptions` is replaced by a reduced set of tinyglobby options, and `stylelint.config.ts` is loaded via
+      Node.js type stripping
+- Updated dep: `stylelint-config-standard` from `40.0.0` to `41.1.0`. This introduces the following changes:
+    - Added rules (via `stylelint-config-recommended@19`): `at-charset-rule-no-invalid`, `selector-no-deprecated`,
+      `selector-no-invalid`, `selector-no-unmatchable`, `value-no-invalid`
+    - Removed rule `declaration-block-single-line-max-declarations`
+
 # 7.0.0
 
 - Removed: `stylelint` less than `17.0.0` from peer dependencies. This introduces the following changes:

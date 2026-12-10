@@ -1,3 +1,37 @@
+# 8.0.0
+
+- Removed: `stylelint` less than `18.0.0` from peer dependencies. See `@team23/stylelint-config-team23-standard`
+  v8.0.0 changelog for the full list of changes this introduces.
+- Updated dep: `stylelint-config-standard-scss` from `17.0.0` to `18.0.0`. This introduces the following changes:
+    - Updated to `stylelint-config-standard@41.0.0` and `stylelint-config-recommended-scss@18.0.0`
+    - Updated to `stylelint-scss@7.5.0`
+    - Removed rule `declaration-block-single-line-max-declarations`
+    - Added rule `selector-no-deprecated`
+- Updated dep: `@team23/stylelint-config-team23-standard` to `v8.0.0`
+- Changed: `extends` order is now `@team23/stylelint-config-team23-standard` first, `stylelint-config-standard-scss`
+  last. Previously `stylelint-config-standard` (extended by `@team23/stylelint-config-team23-standard`) re-enabled
+  CSS rules that `stylelint-config-recommended-scss` disables for SCSS. The TEAM23 rules of
+  `@team23/stylelint-config-team23-standard` are re-applied on top, so they still take precedence. This introduces
+  the following changes:
+    - Rules new in stylelint 18 stay disabled for SCSS: `at-charset-rule-no-invalid`, `selector-no-invalid`,
+      `selector-no-unmatchable` and `value-no-invalid` (which would report Sass variables inside CSS functions,
+      e.g. `calc($a + 1px)`, `rgba($color, 0.5)`, and `!default`)
+    - Disabled `at-rule-prelude-no-invalid`. Since stylelint 18 it validates `@function` and `@mixin` against the
+      native CSS syntax and would report every SCSS function and every mixin with arguments
+    - Disabled `at-rule-descriptor-no-unknown`, `at-rule-descriptor-value-no-unknown`,
+      `media-feature-name-value-no-unknown` and `comment-no-empty` (replaced by `scss/comment-no-empty`)
+    - `nesting-selector-no-missing-scoping-root` and `no-invalid-position-declaration` now ignore `@mixin`
+      (e.g. `&:hover` or declarations directly inside a mixin are no longer reported)
+    - `no-invalid-position-at-import-rule` now ignores `@use` and `@forward`
+    - `at-rule-empty-line-before` no longer requires an empty line between different blockless at-rules
+      (e.g. `@forward` directly after `@use`) and ignores `@else`
+    - `length-zero-no-unit` now ignores the preludes of `@function` and `@mixin`
+    - `string-no-newline` no longer ignores at-rule preludes and declaration values
+    - `no-duplicate-selectors` stays enabled explicitly (disabled by `stylelint-config-recommended-scss`)
+- Removed rules `at-rule-no-unknown`, `declaration-property-value-no-unknown` and `media-query-no-invalid` from this
+  config, as they are already disabled by `stylelint-config-recommended-scss`. No behavioral change.
+- Update `postcss` to `8.5.34`
+
 # 7.0.0
 
 - Removed: `stylelint` less than `17.0.0` from peer dependencies. See `@team23/stylelint-config-team23-standard`

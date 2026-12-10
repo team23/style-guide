@@ -17,6 +17,11 @@ $header-background: #f5f5f5;
     align-items: center;
 }
 
+@mixin spacing($factor) {
+    padding: calc($factor * 1rem + 1px);
+    margin: max($factor * 1px, 2px);
+}
+
 // Placeholders
 %block-placeholder {
     color: $base-color;
@@ -27,6 +32,9 @@ $header-background: #f5f5f5;
     @extend %block-placeholder;
 
     background-color: $header-background;
+    box-shadow: 0 0 0 1px rgba($base-color, 0.2);
+
+    @include spacing(2);
 
     // Element
     &__element {

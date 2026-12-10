@@ -1,9 +1,23 @@
+import team23Standard from '@team23/stylelint-config-team23-standard';
+
 export default {
+
+    /**
+     * `stylelint-config-standard-scss` must come last, so its SCSS adjustments
+     * (e.g. disabling CSS validity rules that can't parse SCSS) override `stylelint-config-standard`,
+     * which is extended by `@team23/stylelint-config-team23-standard`.
+     */
     extends: [
-        'stylelint-config-standard-scss',
         '@team23/stylelint-config-team23-standard',
+        'stylelint-config-standard-scss',
     ],
     rules: {
+
+        /**
+         * Re-apply the TEAM23 rules, which would otherwise be overridden by `stylelint-config-standard-scss`
+         * (e.g. `selector-class-pattern`, which has to allow BEM).
+         */
+        ...team23Standard.rules,
 
         /**
          * Disallow unknown annotations.
@@ -16,12 +30,10 @@ export default {
         ],
 
         /**
-         * Disallow unknown at-rules.
+         * Disallow duplicate selectors within a stylesheet.
+         * Disabled by `stylelint-config-recommended-scss`.
          */
-        'at-rule-no-unknown': null,
-        'declaration-property-value-no-unknown': null,
-
-        'media-query-no-invalid': null,
+        'no-duplicate-selectors': true,
 
         /**
          * This is a rule that checks for situations where users have done a
@@ -35,7 +47,7 @@ export default {
         'scss/at-function-pattern': '^[a-z]+([a-z0-9-]+[a-z0-9]+)?$',
 
         /**
-         * Require or disallow parentheses in argumentless @mixin calls.
+         * Require or disallow parentheses in argumentless `@mixin` calls.
          */
         'scss/at-mixin-argumentless-call-parentheses': null,
 
