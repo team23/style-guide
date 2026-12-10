@@ -20,6 +20,9 @@ const expectedWarnings = [
     'Too many compound selectors in ".footer .container .row .col .content", maximum 3 (selector-max-compound-selectors)',
     'Too many ID selectors in "#main-header", maximum 0 (selector-max-id)',
     'Too many ID selectors in "#header #nav", maximum 0 (selector-max-id)',
+    'Invalid selector ".header__nav@link", unexpected input (selector-no-invalid)',
+    'Unknown value "darken(#007bff, 10%)" for property "background-color", via "var(--primary-color)" '
+    + '(declaration-property-value-no-unknown)',
 ];
 
 describe('flags no warnings with valid css', () => {
@@ -57,7 +60,7 @@ describe('flags warnings with invalid css', () => {
 
     it('should flag the correct number of warnings', async () => result.then(
         data => {
-            const expectedWarningCount = 14;
+            const expectedWarningCount = 16;
             expect(data.results[0].warnings.length).toBe(expectedWarningCount);
         },
     ));
