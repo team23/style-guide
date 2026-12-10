@@ -18,7 +18,7 @@ export default {
         'function-no-unknown': null,
 
         /**
-         * Specify string or URL notation for @import rules.
+         * Specify string or URL notation for `@import` rules.
          */
         'import-notation': null,
 
